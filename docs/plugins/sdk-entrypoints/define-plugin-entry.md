@@ -375,12 +375,8 @@ See [Session Share](/plugins/session-share) for numbered setup and disclosure.
 ## Supervisor guidance contracts
 
 `openclaw/plugin-sdk/plugin-entry` exports `SupervisorAction`,
-`SupervisorGuidanceV1`, `SupervisorDisplayGuidance`, and `parseSupervisorGuidance`
-for deployment plugins. Put a static `SupervisorGuidanceV1` object directly in the
-manifest's `supervisorGuidance` field; no operator guidance configuration or runtime
-registration callback is required. OpenClaw uses guidance only when exactly one
-enabled plugin provides a valid object. Runtime imports of these SDK exports
-require a host that provides them; declare the corresponding
-[plugin API compatibility floor](/plugins/manifest/package-json).
-See [Supervisor guidance](/plugins/manifest/surfaces#supervisor-guidance)
-for the manifest format, validation limits, fallback behavior, and lifecycle policy.
+`SupervisorGuidanceV1`, `SupervisorDisplayGuidance`, and `parseSupervisorGuidance`.
+The manifest's `supervisorGuidance` field uses `SupervisorGuidanceV1`; the parser
+returns validated guidance or `undefined`. Runtime imports need a host that provides
+them; declare the [plugin API compatibility floor](/plugins/manifest/package-json).
+See [Supervisor guidance](/plugins/manifest/supervisor-guidance) for the format.
